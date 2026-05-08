@@ -1,0 +1,217 @@
+/* ================= GLOBAL FIX ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden; /* 🔥 biar ga geser ke kanan */
+    font-family: 'Segoe UI', sans-serif;
+    background: #f1f5f9;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(#1e3c72, #2a5298);
+}
+
+/* ================= MAIN ================= */
+.main-content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 20px 30px;
+    box-sizing: border-box;
+}
+
+/* ================= CARD DASHBOARD ================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 🔥 FIX UTAMA */
+    gap: 20px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-info h3 {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0284c7;
+}
+
+/* ================= PROGRESS ================= */
+.progress-overview {
+    margin-top: 25px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.overall-progress {
+    display: flex;
+    flex-wrap: wrap; /* 🔥 FIX */
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+/* CIRCLE */
+.progress-circle {
+    width: 140px;
+    height: 140px;
+    position: relative;
+}
+
+.circle-progress {
+    stroke: #2563eb;
+    stroke-width: 8;
+    fill: none;
+}
+
+/* TEXT */
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.progress-text .percentage {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* STATS KANAN */
+.progress-stats {
+    display: flex;
+    flex-wrap: wrap; /* 🔥 FIX */
+    gap: 40px;
+}
+
+.progress-stat-item {
+    text-align: center;
+}
+
+.progress-stat-item .value {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* ================= BUTTON ================= */
+.btn-primary {
+    background: #2563eb;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* ================= CONTAINER SAFETY ================= */
+.container {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .main-content {
+        padding: 20px;
+    }
+
+    .overall-progress {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overall-progress {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .progress-stats {
+        justify-content: center;
+    }
+}
+/* Form upload lebih menonjol */
+.upload-section {
+    transition: all 0.3s ease;
+}
+.upload-section:hover {
+    border-color: #2563eb;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.1);
+}
+/* Daftar dokumen */
+.dokumen-section {
+    transition: all 0.3s;
+}
+.dokumen-section .section-title span {
+    background: #eef2ff;
+    border-radius: 40px;
+}
